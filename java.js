@@ -14,7 +14,7 @@ function getHumanChoice()
 }
 let humanScore=0 ;
 let computerScore = 0;
- 
+let total_match =0;
 
 
 let humanSelection = getHumanChoice();
@@ -23,7 +23,7 @@ let computerSelection=getComputerChoice();
 function playRound(humanSelection,computerSelection)
 {
      
-    
+    total_match++;
         if(humanSelection === "ROCK" && computerSelection ==="PAPER") return computerScore++;
         else if (humanSelection == "PAPER" && computerSelection == "SCISSOR") return computerScore++;
         else if   (humanSelection=="SCISSOR" && computerSelection=="ROCK")return computerScore++; 
@@ -33,4 +33,20 @@ function playRound(humanSelection,computerSelection)
     }
     
     
-  
+    
+    function playGame()
+    {
+        while(total_match < 5)
+        {
+           humanSelection = getHumanChoice();
+            computerSelection=getComputerChoice();
+        playRound(humanSelection , computerSelection);
+        console.log("Score of you: ",humanScore,humanSelection);
+        console.log("score of computer",computerScore,computerSelection);
+
+            console.log(total_match);
+    }
+}
+     
+ 
+ 
