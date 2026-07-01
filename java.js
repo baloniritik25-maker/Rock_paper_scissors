@@ -16,10 +16,6 @@ let humanScore=0 ;
 let computerScore = 0;
 let total_match =0;
 
-
-let humanSelection = getHumanChoice();
-let computerSelection=getComputerChoice();
-
 function playRound(humanSelection,computerSelection)
 {
      
