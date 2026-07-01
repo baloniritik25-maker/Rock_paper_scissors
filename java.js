@@ -47,6 +47,9 @@ function playRound(humanSelection,computerSelection)
             console.log(total_match);
     }
 }
-     
+    playGame();
+    if(humanScore>computerScore) console.log("You have won the game");
+    else if(humanScore<computerScore){ console.log("You have lose the game..")}
+    else{console.log("Its a draw")}
  
  
