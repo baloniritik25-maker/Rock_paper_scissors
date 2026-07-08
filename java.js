@@ -1,3 +1,61 @@
+
+let humanScore=0 ;
+let computerScore = 0;
+let total_match =0;
+let humanSelection="";
+let computerSelection="";
+
+const btn = document.querySelectorAll("button");
+const human = document.querySelector(".human");
+const comp = document.querySelector(".comp");
+
+const controller = new AbortController();
+ 
+    btn.forEach((button)=>{
+        button.addEventListener("click", (e)=>{
+           let selection = button.className;
+        
+          switch(selection)
+          {
+              case 'rock':
+                  humanSelection="ROCK";
+                  break;
+                  
+                  case 'paper':
+                      humanSelection="PAPER";
+                      
+                      break;
+                      
+                      case 'scissors':
+                          humanSelection="SCISSOR";  
+                          break;
+                          
+                          default:
+                              console.log("NIgga wasted");
+                           }
+                           
+               
+                   computerSelection=getComputerChoice();
+                   playRound(humanSelection,computerSelection);
+                   
+                   print_score();
+
+                   if(total_match === 5)
+                   {
+                    check_winner();
+                    controller.abort(); // 4. This stops all event listeners instantly!
+                    console.log("Game over. Buttons disabled.");
+                 
+                 }  
+                    
+                }, {signal: controller.signal });
+                   
+               });
+ 
+                
+               
+ 
+ 
 function getComputerChoice()
 {
     let n = Math.floor(Math.random()*3);
@@ -6,19 +64,10 @@ function getComputerChoice()
     else{ return "SCISSOR"}
 }
 
-function getHumanChoice()
-{
-    let choice =prompt("Enter your choice");
-     
-    return choice.toUpperCase();
-}
-let humanScore=0 ;
-let computerScore = 0;
-let total_match =0;
 
 function playRound(humanSelection,computerSelection)
 {
-     
+    
     total_match++;
         if(humanSelection === "ROCK" && computerSelection ==="PAPER") return computerScore++;
         else if (humanSelection == "PAPER" && computerSelection == "SCISSOR") return computerScore++;
@@ -30,22 +79,24 @@ function playRound(humanSelection,computerSelection)
     
     
     
-    function playGame()
+    function print_score()
     {
-        while(total_match < 5)
-        {
-           humanSelection = getHumanChoice();
-            computerSelection=getComputerChoice();
-        playRound(humanSelection , computerSelection);
-        console.log("Score of you: ",humanScore,humanSelection);
-        console.log("score of computer",computerScore,computerSelection);
-
-            console.log(total_match);
+        human.textContent = `your choice: ${humanSelection} , your score: ${humanScore}`;
+        comp.textContent=`computer choice: ${computerSelection},comp score:${computerScore}`;
     }
+function check_winner()
+{
+    
+    
+    const win = document.querySelector(".winner");
+    
+    if(humanScore>computerScore)   win.textContent = ("You have won the game");
+    else if(humanScore<computerScore){  win.textContent = ("You have lost the game..")}
+    else{  win.textContent = ("Its a draw")}
+
+    
+
 }
-    playGame();
-    if(humanScore>computerScore) console.log("You have won the game");
-    else if(humanScore<computerScore){ console.log("You have lose the game..")}
-    else{console.log("Its a draw")}
- 
- 
+   
+
+           
